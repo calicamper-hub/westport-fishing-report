@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Westport & Western Sound Fishing Report</title>
+<style>
+  :root{
+    --deep:#0f2027;
+    --deep-2:#16262c;
+    --marsh:#3c5a4a;
+    --marsh-2:#547163;
+    --sand:#e7e2d0;
+    --sand-dim:#cfc9b4;
+    --brass:#b3813d;
+    --brass-hi:#d4a05c;
+    --tide:#4f8291;
+    --tide-hi:#6ea8b8;
+    --line:#00000022;
+
+    --bg:var(--sand);
+    --bg-panel:#f3f0e4;
+    --bg-strip:var(--deep);
+    --ink:var(--deep);
+    --ink-soft:#3a4a45;
+    --ink-faint:#6b7873;
+    --accent:var(--brass);
+    --accent-ink:#5c3f16;
+    --accent-2:var(--tide);
+    --card-bd:#00000018;
+    --card-bg:#ffffffaa;
+    --shadow:0 1px 0 rgba(0,0,0,.05);
+    --on-strip:#e7e2d0;
+    --on-strip-dim:#a9b4ac;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10191b;
+      --bg-panel:#16211f;
+      --bg-strip:#0a1214;
+      --ink:#e9e4d4;
+      --ink-soft:#c3c2ae;
+      --ink-faint:#8b9591;
+      --accent:var(--brass-hi);
+      --accent-ink:#2a1c0a;
+      --accent-2:var(--tide-hi);
+      --card-bd:#ffffff1c;
+      --card-bg:#ffffff0a;
+      --shadow:0 1px 0 rgba(0,0,0,.4);
+      --on-strip:#e9e4d4;
+      --on-strip-dim:#8b9591;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  .label{
+    font-family:"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.11em;
+    font-weight:700;
+  }
+  .num{
+    font-family:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+    font-variant-numeric:tabular-nums;
+  }
+
+  a{color:var(--accent-2);text-decoration-thickness:1px;text-underline-offset:2px;}
+  a:hover{color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px 64px;}
+
+  /* ---------- Masthead ---------- */
+  header.mast{
+    background:var(--bg-strip);
+    color:var(--on-strip);
+    padding:34px 24px 22px;
+    border-bottom:3px solid var(--accent);
+  }
+  .mast-inner{max-width:1040px;margin:0 auto;}
+  .mast-eyebrow{
+    font-size:.72rem;color:var(--on-strip-dim);
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px;
+  }
+  .mast-eyebrow .dot{opacity:.5;}
+  h1{
+    font-family:"Arial Narrow","Helvetica Neue Condensed","Roboto Condensed",Arial,sans-serif;
+    font-weight:800;
+    letter-spacing:.01em;
+    font-size:clamp(2.1rem,5.6vw,3.4rem);
+    margin:0 0 6px;
+    text-wrap:balance;
+    line-height:1.02;
+  }
+  h1 span{color:var(--accent-hi,var(--accent));}
+  .mast-sub{
+    font-size:1.02rem;
+    color:var(--on-strip-dim);
+    max-width:62ch;
+    font-family:Georgia,serif;
+    font-style:italic;
+  }
+
+  /* ---------- conditions strip ---------- */
+  .strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--card-bd);
+    border:1px solid var(--card-bd);
+    margin-top:22px;
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .strip .cell{
+    background:var(--bg-strip);
+    padding:12px 16px 13px;
+  }
+  .strip .cell .k{font-size:.66rem;color:var(--on-strip-dim);margin-bottom:5px;}
+  .strip .cell .v{font-size:1.05rem;font-family:Georgia,serif;color:var(--on-strip);}
+  .strip .cell .v small{display:block;font-family:"Arial Narrow",sans-serif;font-size:.68rem;letter-spacing:.06em;color:var(--on-strip-dim);text-transform:uppercase;margin-top:2px;}
+
+  /* ---------- sections ---------- */
+  main{padding-top:36px;}
+  section{margin-bottom:46px;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;
+    border-bottom:1.5px solid var(--ink);
+    padding-bottom:8px;margin-bottom:18px;
+  }
+  .sec-head .idx{
+    font-family:"Arial Narrow",sans-serif;font-weight:800;color:var(--accent-2);font-size:.78rem;letter-spacing:.08em;
+  }
+  .sec-head h2{
+    font-family:"Arial Narrow","Helvetica Neue Condensed",sans-serif;
+    font-weight:800;letter-spacing:.02em;text-transform:uppercase;
+    font-size:1.3rem;margin:0;color:var(--ink);
+  }
+  .sec-note{margin-left:auto;font-size:.78rem;color:var(--ink-faint);font-family:Georgia,serif;font-style:italic;}
+
+  /* ---------- species cards ---------- */
+  .grid-species{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  @media (max-width:680px){ .grid-species{grid-template-columns:1fr;} }
+  .card{
+    background:var(--card-bg);
+    border:1px solid var(--card-bd);
+    border-left:3px solid var(--accent-2);
+    border-radius:2px;
+    padding:16px 18px 17px;
+    box-shadow:var(--shadow);
+  }
+  .card.hot{border-left-color:var(--accent);}
+  .card .ch{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .card h3{
+    font-family:Georgia,serif;font-weight:700;font-size:1.12rem;margin:0;color:var(--ink);
+  }
+  .pill{
+    font-family:"Arial Narrow",sans-serif;font-size:.62rem;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;
+    padding:2px 7px;border-radius:20px;
+    border:1px solid currentColor;
+  }
+  .pill.on{color:var(--accent);}
+  .pill.building{color:var(--accent-2);}
+  .pill.slow{color:var(--ink-faint);}
+  .card p{margin:0 0 8px;color:var(--ink-soft);font-size:.95rem;}
+  .card p:last-child{margin-bottom:0;}
+  .card .tactics{
+    font-size:.82rem;color:var(--ink-faint);border-top:1px dashed var(--card-bd);padding-top:8px;margin-top:10px;
+  }
+  .card .tactics b{color:var(--ink-soft);font-family:"Arial Narrow",sans-serif;letter-spacing:.03em;text-transform:uppercase;font-size:.7rem;}
+
+  /* ---------- spots ---------- */
+  .spots{display:flex;flex-direction:column;gap:0;}
+  .spot{
+    display:grid;grid-template-columns:190px 1fr;gap:18px;
+    padding:14px 0;border-bottom:1px solid var(--card-bd);
+  }
+  .spot:last-child{border-bottom:none;}
+  @media (max-width:600px){ .spot{grid-template-columns:1fr;gap:4px;} }
+  .spot .name{
+    font-family:"Arial Narrow","Helvetica Neue Condensed",sans-serif;
+    font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+    font-size:.92rem;color:var(--ink);
+  }
+  .spot .name small{
+    display:block;font-family:Georgia,serif;text-transform:none;letter-spacing:0;
+    font-style:italic;color:var(--ink-faint);font-size:.78rem;margin-top:2px;font-weight:400;
+  }
+  .spot .desc{font-size:.93rem;color:var(--ink-soft);}
+  .spot .desc b{color:var(--ink);}
+  .spot-tide{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap;}
+  .spot-tide .chip{
+    font-family:"Arial Narrow",sans-serif;font-size:.66rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--accent-2);
+    border:1px solid currentColor;border-radius:20px;padding:2px 9px;white-space:nowrap;
+  }
+  .spot-tide .why{font-size:.79rem;color:var(--ink-faint);font-style:italic;}
+
+  .tide-btn{
+    font-family:"Arial Narrow",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--accent-2);background:transparent;border:1.5px solid var(--accent-2);border-radius:20px;
+    padding:5px 13px;text-decoration:none;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:5px;
+    transition:background-color .15s ease,color .15s ease;
+  }
+  .tide-btn:hover{background:var(--accent-2);color:var(--bg-panel);}
+  .tide-btn.primary{border-color:var(--accent);color:var(--accent);}
+  .tide-btn.primary:hover{background:var(--accent);color:var(--accent-ink);}
+  .tide-btn-row{display:flex;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- share bar ---------- */
+  .share-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
+  .share-label{font-size:.68rem;color:var(--on-strip-dim);}
+  .share-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip-btn{
+    font-family:"Arial Narrow",sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--on-strip);background:transparent;border:1px solid var(--accent);border-radius:20px;padding:6px 15px;
+    cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .chip-btn:hover{background:var(--accent);color:var(--accent-ink);}
+  .share-status{font-size:.72rem;color:var(--accent-hi,var(--accent));min-height:1.2em;}
+
+  /* ---------- tide & moon ---------- */
+  .tide-wrap{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:18px;
+  }
+  @media (max-width:700px){ .tide-wrap{grid-template-columns:1fr;} }
+  .panel{
+    background:var(--bg-panel);border:1px solid var(--card-bd);border-radius:3px;padding:18px 20px;
+  }
+  .panel h4{
+    font-family:"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.06em;
+    font-size:.78rem;color:var(--accent-2);margin:0 0 10px;
+  }
+  .panel p{font-size:.92rem;color:var(--ink-soft);margin:0 0 10px;}
+  .panel p:last-child{margin-bottom:0;}
+  .moonrow{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .moon-badge{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    flex:none;position:relative;overflow:hidden;
+    box-shadow:inset -12px -3px 0 0 var(--bg-panel);
+  }
+  .moonrow .txt b{display:block;font-family:"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:.85rem;color:var(--ink);}
+  .moonrow .txt span{font-size:.78rem;color:var(--ink-faint);}
+  .callout{
+    border:1px dashed var(--card-bd);border-radius:3px;padding:10px 13px;font-size:.82rem;color:var(--ink-faint);margin-top:12px;
+  }
+
+  /* ---------- sources ---------- */
+  .sources{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:6px 28px;
+  }
+  @media (max-width:600px){ .sources{grid-template-columns:1fr;} }
+  .sources li{font-size:.86rem;color:var(--ink-faint);list-style:none;padding:6px 0;border-bottom:1px solid var(--card-bd);display:flex;justify-content:space-between;gap:10px;}
+  .sources ul{margin:0;padding:0;}
+  .sources .tag{font-family:"Arial Narrow",sans-serif;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap;}
+
+  footer{
+    max-width:1040px;margin:0 auto;padding:20px 24px 40px;
+    font-size:.78rem;color:var(--ink-faint);
+    border-top:1px solid var(--card-bd);margin-top:8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-inner">
+    <div class="mast-eyebrow label">
+      <span>WESTPORT · NORWALK · FAIRFIELD · WESTERN LONG ISLAND SOUND, CT</span>
+      <span class="dot">·</span>
+      <span>WEEK OF JULY 26, 2026</span>
+    </div>
+    <h1>The Weekly <span>Bite</span></h1>
+    <div class="mast-sub">A dockside roundup of what's been hitting around the Saugatuck, the Norwalk Islands, and the Western Sound — pulled together from this week's reports, forums, and charter logs.</div>
+
+    <div class="share-bar">
+      <span class="share-label label">Pass it along</span>
+      <div class="share-actions">
+        <button id="shareBtn" class="chip-btn" type="button">Share</button>
+        <button id="copyBtn" class="chip-btn" type="button">Copy text</button>
+        <a id="smsLink" class="chip-btn" href="#">Text it</a>
+      </div>
+      <span id="shareStatus" class="share-status" aria-live="polite"></span>
+      <textarea id="shareText" readonly aria-hidden="true" style="position:fixed;top:-9999px;left:-9999px;">🎣 Westport / Western Sound Bite — Week of Jul 26
+Bunker have Norwalk-west stripers going off (20-40+ lb). Full moon Fri 7/29 = biggest tides of the week - fish the 2 hrs either side of the tide change, dawn/dusk best. Porgy & scup excellent, fluke improving.</textarea>
+    </div>
+
+    <div class="strip">
+      <div class="cell">
+        <div class="k label">Headline bite</div>
+        <div class="v">Striped bass<small>bunker-fueled, Norwalk west</small></div>
+      </div>
+      <div class="cell">
+        <div class="k label">Wildcard</div>
+        <div class="v">Menhaden push<small>40+ lb bass showing up</small></div>
+      </div>
+      <div class="cell">
+        <div class="k label">Moon</div>
+        <div class="v">Full Fri 7/29<small>biggest tides this week</small></div>
+      </div>
+      <div class="cell">
+        <div class="k label">Water</div>
+        <div class="v">Warm<small>bite shifting to troll / after-dark</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section>
+    <div class="sec-head">
+      <span class="idx">I.</span>
+      <h2>What's Being Caught</h2>
+      <span class="sec-note">aggregated from On The Water's CT &amp; NY/LI reports, ct-fishing.com and local shop chatter</span>
+    </div>
+
+    <div class="grid-species">
+      <div class="card hot">
+        <div class="ch"><h3>Striped Bass</h3><span class="pill on">On fire, Norwalk west</span></div>
+        <p>The headline of the week: menhaden (bunker) pushed into the Norwalk Islands and it's supercharged an already-good bite. 20–30 lb fish are now <b>commonplace from Norwalk west</b> toward Westport, with a growing number of reports over 40 lb. Elsewhere in the Sound, warming water has shifted the pattern to a daytime troll bite or chunking/eeling after dark. Deep structure like <b>11B</b>, <b>28C</b>, and the <b>OB Buoy</b> is still holding fish too.</p>
+        <div class="tactics"><b>Working now:</b> live-lined or chunked bunker where bait balls show, eels and chunks after dark, trolling tubes/spoons through the day. <b>Heads up:</b> brown sharks (occasional sand tigers) have moved into the Sound and are hitting hooked bass — a sudden cut-off is more likely a shark than a break-off.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Bonito</h3><span class="pill building">Still around</span></div>
+        <p>The unusually early Western Sound bonito push from earlier this month is still in play, with fish keying on butterfish schools. They haven't been the headline in the most recent reports, but boats marking bait are still finding them mixed in.</p>
+        <div class="tactics"><b>Working now:</b> small metal jigs and epoxy flies worked fast through visible surface activity.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Fluke (Summer Flounder)</h3><span class="pill building">Improving</span></div>
+        <p>Fluking has slowly turned a corner — more keepers are being reported this week, with bucktails outproducing bait on drifts along the local reefs.</p>
+        <div class="tactics"><b>Working now:</b> bucktails (Jigging World–style) on drifts in the 50–60 ft range, narrowing down once you mark fish.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Sea Bass &amp; Porgy (Scup)</h3><span class="pill on">Excellent</span></div>
+        <p>Scup fishing is strong in about 15 ft of water on bait, and bottom trips are turning in limits of jumbo porgies mixed with sea bass and even the occasional triggerfish. Keeper sea bass are a bit tougher to find — stick to the deeper ends of the reefs, where metal jigs have been scoring. Porgies are still biting from shore at Sherwood Island.</p>
+        <div class="tactics"><b>Working now:</b> bottom rigs with squid or clam for scup/porgy; diamond or slow-pitch metals off deep reef edges for sea bass.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Snappers &amp; Cocktail Blues</h3><span class="pill building">Arriving</span></div>
+        <p>Young-of-the-year bluefish ("snappers") are in the harbors alongside small cocktail blues. The adult bluefish run is still thin for the season overall — a bigger push isn't expected until August.</p>
+        <div class="tactics"><b>Working now:</b> small spoons and bait off docks and harbor edges for the kids' bucket list.</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><h3>Saugatuck Reservoir (fresh)</h3><span class="pill slow">Steady, dawn/dusk</span></div>
+        <p>Largemouth, smallmouth, and walleye fishing is steady, with dawn and dusk the prime windows as fish hold deep in the cooler water through midday heat.</p>
+        <div class="tactics"><b>Working now:</b> live shiners fished deep; soft plastics on heavy jigheads as an alternative.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="idx">II.</span>
+      <h2>Local Spots</h2>
+      <span class="sec-note">Westport &amp; immediate neighbors — with the tide stage that fishes best at each</span>
+    </div>
+    <div class="spots">
+      <div class="spot">
+        <div class="name">Sherwood Island<small>Westport</small></div>
+        <div class="desc"><b>Porgy fishing has been very good from shore</b> at Sherwood Point and the jetties. Open season for shore fishing runs Apr 15–Sept 30; blackfish, bluefish, scup, flounder, and striped bass are all legal targets here.
+          <div class="spot-tide">
+            <span class="chip">Fishes best: incoming</span>
+            <span class="why">first 2 hrs of flood pushes bait onto the jetties</span>
+            <a class="tide-btn" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8468191" target="_blank" rel="noopener">Check today's tide →</a>
+          </div>
+        </div>
+      </div>
+      <div class="spot">
+        <div class="name">Compo Beach / Saugatuck River mouth<small>Westport</small></div>
+        <div class="desc">Snapper blues and small baitfish are thick in the marsh and river-mouth shallows — a reliable spot for an evening bucket-list snapper trip with kids.
+          <div class="spot-tide">
+            <span class="chip">Fishes best: outgoing</span>
+            <span class="why">ebb pulls bait out of the marsh past the point</span>
+            <a class="tide-btn" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8468191" target="_blank" rel="noopener">Check today's tide →</a>
+          </div>
+        </div>
+      </div>
+      <div class="spot">
+        <div class="name">Norwalk Islands &amp; structure 11B / 28C / OB Buoy<small>Norwalk / Westport line</small></div>
+        <div class="desc">The <b>epicenter of this week's bite</b> — bunker have gathered around the islands and are pulling bass of 20–40+ lb in behind them. Also the most consistent deep-structure holding water when bait moves off. Best worked at dawn, dusk, or overnight.
+          <div class="spot-tide">
+            <span class="chip">Fishes best: tide change</span>
+            <span class="why">current sweeping either direction over structure outfishes slack water</span>
+            <a class="tide-btn" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8468448" target="_blank" rel="noopener">Check today's tide →</a>
+          </div>
+        </div>
+      </div>
+      <div class="spot">
+        <div class="name">Penfield Reef<small>Fairfield, just east</small></div>
+        <div class="desc">A mile-long sandbar reaching out to Penfield Light — part of the same stretch of Western Sound structure that's been giving up quality bass over 30 lb, with reports of fish over 40 lb picking up this week.
+          <div class="spot-tide">
+            <span class="chip">Fishes best: incoming → high</span>
+            <span class="why">flood stacks bait against the reef; last 2 hrs before high is prime</span>
+            <a class="tide-btn" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8467726" target="_blank" rel="noopener">Check today's tide →</a>
+          </div>
+        </div>
+      </div>
+      <div class="spot">
+        <div class="name">Norwalk River<small>South Norwalk</small></div>
+        <div class="desc">In-season this month for summer flounder, black sea bass, tautog, scup, and even the occasional Atlantic bluefin passing through deeper water.
+          <div class="spot-tide">
+            <span class="chip">Fishes best: half tide, either way</span>
+            <span class="why">enough depth over the flats without slack water going dead</span>
+            <a class="tide-btn" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8468448" target="_blank" rel="noopener">Check today's tide →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="idx">III.</span>
+      <h2>Tides &amp; Timing</h2>
+      <span class="sec-note">Saugatuck River / Westport, station-referenced</span>
+    </div>
+    <div class="tide-wrap">
+      <div class="panel">
+        <h4>This week's water</h4>
+        <p>Westport tides are <b>semi-diurnal</b> — two highs and two lows roughly every 24 h 50 min, shifting about 45–60 minutes later each day. The moon turns <b>full on Friday, July 29</b> — this is the biggest tidal range of the current cycle, meaning stronger current and a wider swing between high and low all week, tapering off after the weekend.</p>
+        <p>Every report this week agrees on one thing regardless of the tide clock: fish the <b>low-light windows</b> — dawn, dusk, and overnight — as daytime heat pushes fish deep and shifts the bite toward trolling or chunking after dark. Moving water on either side of the tide change is outfishing the dead slack in the middle, and with a full moon this week, the extra current should sharpen that bite window.</p>
+        <div class="callout">This copy is a placeholder — <code>refresh_report.py</code> replaces this section with real NOAA high/low tide numbers for the current week on every run.</div>
+      </div>
+      <div class="panel">
+        <h4>Live references</h4>
+        <div class="moonrow">
+          <div class="moon-badge" aria-hidden="true"></div>
+          <div class="txt"><b>Waxing, nearly full</b><span>Full Jul 29 · New Aug 12 · Full Aug 28</span></div>
+        </div>
+        <div class="tide-btn-row">
+          <a class="tide-btn primary" href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8468191" target="_blank" rel="noopener">NOAA · Saugatuck →</a>
+          <a class="tide-btn" href="https://www.usharbors.com/harbor/connecticut/westport-ct/tides/" target="_blank" rel="noopener">US Harbors · Westport →</a>
+          <a class="tide-btn" href="https://tides4fishing.com/us/connecticut/south-norwalk" target="_blank" rel="noopener">Tides4Fishing · S. Norwalk →</a>
+          <a class="tide-btn" href="https://portal.ct.gov/deep/fishing/saltwater-fishing-guide/tide-table" target="_blank" rel="noopener">CT DEEP · Official table →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="idx">IV.</span>
+      <h2>Sources</h2>
+    </div>
+    <ul class="sources">
+      <li><a href="https://onthewater.com/fishing-reports/2026/07/connecticut-fishing-report-july-23-2026" target="_blank" rel="noopener">On The Water — CT Report, Jul 23</a><span class="tag">weekly</span></li>
+      <li><a href="https://onthewater.com/fishing-reports/2026/07/long-island-and-nyc-fishing-report-july-23-2026" target="_blank" rel="noopener">On The Water — LI/NYC Report, Jul 23</a><span class="tag">weekly</span></li>
+      <li><a href="https://onthewater.com/fishing-reports/2026/07/connecticut-fishing-report-july-16-2026" target="_blank" rel="noopener">On The Water — CT Report, Jul 16</a><span class="tag">weekly</span></li>
+      <li><a href="https://www.ct-fishing.com/reports.html" target="_blank" rel="noopener">ct-fishing.com — Reports</a><span class="tag">ongoing</span></li>
+      <li><a href="https://www.thefisherman.com/area/connecticut/" target="_blank" rel="noopener">The Fisherman — Connecticut</a><span class="tag">ongoing</span></li>
+      <li><a href="https://fishbrain.com/fishing-waters/F5jkk6wB/norwalk-river" target="_blank" rel="noopener">Fishbrain — Norwalk River</a><span class="tag">catch log</span></li>
+      <li><a href="https://portal.ct.gov/DEEP/Fishing/Saltwater/Shore-Fishing-in-Coastal-State-Parks" target="_blank" rel="noopener">CT DEEP — Shore Fishing, Coastal Parks</a><span class="tag">reference</span></li>
+      <li><a href="https://onthewater.com/regions/connecticut" target="_blank" rel="noopener">On The Water — CT region hub</a><span class="tag">reference</span></li>
+    </ul>
+  </section>
+
+</main>
+</div>
+
+<footer>
+  Compiled from public fishing reports for informational use — always confirm current CT DEEP saltwater regulations, seasons, and size/bag limits before keeping fish. Tide times come from NOAA's public CO-OPS API; verify against the live links above before heading out.
+</footer>
+
+<script>
+(function(){
+  var REPORT_URL = "__SITE_URL__";
+  var shareBtn = document.getElementById('shareBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var smsLink = document.getElementById('smsLink');
+  var status = document.getElementById('shareStatus');
+  var ta = document.getElementById('shareText');
+  if (!shareBtn || !ta) { return; }
+
+  var digest = ta.value.trim();
+  var fullText = digest + "\n\nFull report: " + REPORT_URL;
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+  smsLink.href = (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(fullText);
+
+  function setStatus(msg){
+    status.textContent = msg;
+    clearTimeout(setStatus._t);
+    setStatus._t = setTimeout(function(){ status.textContent = ''; }, 5000);
+  }
+
+  shareBtn.addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({ title: 'Westport / Western Sound Fishing Report', text: digest, url: REPORT_URL })
+        .catch(function(err){
+          if (err && err.name === 'AbortError') { return; }
+          setStatus('Share sheet unavailable here — try "Copy text" or "Text it" instead.');
+        });
+    } else {
+      setStatus('Native share isn’t available in this browser — try "Copy text" or "Text it".');
+    }
+  });
+
+  copyBtn.addEventListener('click', function(){
+    function legacyCopy(){
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        setStatus('Copied — paste it into a text thread.');
+      } catch (e) {
+        setStatus('Couldn’t copy automatically — the text is selected above, copy it manually.');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).then(function(){
+        setStatus('Copied — paste it into a text thread.');
+      }, legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
